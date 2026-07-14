@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d3b2e" />
+    <title>Mesa de Dados</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Setup -->
+    <section id="setup" class="setup" aria-labelledby="setup-title">
+      <div class="setup__glow" aria-hidden="true"></div>
+      <div class="setup__card">
+        <p class="setup__brand">Mesa de Dados</p>
+        <h1 id="setup-title" class="setup__title">Deja el teléfono en la mesa · d6</h1>
+
+        <div class="field">
+          <label class="field__label" for="dice-count">Dados por jugador</label>
+          <div class="stepper">
+            <button type="button" class="stepper__btn" id="dice-minus" aria-label="Menos dados">
+              −
+            </button>
+            <input
+              type="number"
+              id="dice-count"
+              class="stepper__input"
+              min="1"
+              max="10"
+              value="2"
+              inputmode="numeric"
+            />
+            <button type="button" class="stepper__btn" id="dice-plus" aria-label="Más dados">
+              +
+            </button>
+          </div>
+        </div>
+
+        <fieldset class="field field--radios">
+          <legend class="field__label">Gana quien saque</legend>
+          <label class="radio">
+            <input type="radio" name="win-mode" value="high" checked />
+            <span>El mayor</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="win-mode" value="low" />
+            <span>El menor</span>
+          </label>
+        </fieldset>
+
+        <button type="button" class="btn btn--primary" id="start-btn">Iniciar</button>
+      </div>
+    </section>
+
+    <!-- Mesa -->
+    <section id="table" class="table" hidden aria-label="Mesa de juego">
+      <!-- Jugador 2 (arriba, rotado) -->
+      <article class="seat seat--top" data-player="b" aria-label="Jugador 2">
+        <div class="seat__inner">
+          <header class="seat__header">
+            <span class="seat__label">Jugador 2</span>
+          </header>
+
+          <div class="pit-wrap">
+            <div class="pit" data-pit="b" aria-live="polite"></div>
+            <div class="win-banner" data-win="b" hidden>
+              <span>¡Ganaste!</span>
+            </div>
+            <canvas class="confetti" data-confetti="b" aria-hidden="true"></canvas>
+          </div>
+
+          <p class="seat__total">
+            Total <strong data-total="b">—</strong>
+          </p>
+          <p class="seat__status" data-status="b">Listo para lanzar</p>
+          <button type="button" class="btn btn--roll" data-roll="b">Lanzar</button>
+        </div>
+      </article>
+
+      <!-- Centro -->
+      <div class="mid" role="status" aria-live="polite">
+        <p class="mid__verdict" id="verdict">Esperando tiradas…</p>
+        <button type="button" class="btn btn--ghost" id="config-btn">Config</button>
+      </div>
+
+      <!-- Jugador 1 (abajo) -->
+      <article class="seat seat--bottom" data-player="a" aria-label="Jugador 1">
+        <div class="seat__inner">
+          <header class="seat__header">
+            <span class="seat__label">Jugador 1</span>
+          </header>
+
+          <div class="pit-wrap">
+            <div class="pit" data-pit="a" aria-live="polite"></div>
+            <div class="win-banner" data-win="a" hidden>
+              <span>¡Ganaste!</span>
+            </div>
+            <canvas class="confetti" data-confetti="a" aria-hidden="true"></canvas>
+          </div>
+
+          <p class="seat__total">
+            Total <strong data-total="a">—</strong>
+          </p>
+          <p class="seat__status" data-status="a">Listo para lanzar</p>
+          <button type="button" class="btn btn--roll" data-roll="a">Lanzar</button>
+        </div>
+      </article>
+
+      <!-- Overlay empate (único, pantalla completa) -->
+      <div class="tie-overlay" id="tie-overlay" hidden>
+        <div class="tie-overlay__panel">
+          <h2 class="tie-overlay__title">Empate</h2>
+          <p class="tie-overlay__detail" id="tie-detail">Ambos sacaron —</p>
+          <button type="button" class="btn btn--primary" id="reroll-btn">
+            Volver a lanzar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

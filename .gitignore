@@ -1,0 +1,20 @@
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env / local
+.env
+.env.*
+!.env.example
+
+# Logs / deps
+node_modules/
+.vercel/
+npm-debug.log*
